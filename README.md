@@ -1,59 +1,58 @@
 # Hi, I'm Kailun Liu
 
-Master's student in **Information and Communication Engineering** at **Beijing University of Chemical Technology**.  
-I work on **LLM applications**, **AI Agent systems**, **RAG workflows**, **model deployment**, and **remote sensing intelligence**.
+I'm a master's student in **Information and Communication Engineering** at **Beijing University of Chemical Technology**. I build **AI agents**, develop **LLM inference infrastructure**, and work on **computer vision and remote sensing algorithms**.
 
-## About Me
+## Featured Work
 
-- Research interests: AI Agent workflows, large language model applications, multimodal understanding, SAR image processing, and remote sensing image registration.
-- Engineering focus: Python/C++ algorithm development, FastAPI services, computer vision pipelines, model inference, edge deployment, and full-stack AI demos.
-- Recent experience: built and deployed an aerospace target intelligent imaging and recognition system during an internship at the Aerospace Information Research Institute, Chinese Academy of Sciences.
-- Current work: building **LiquiScope-A**, an A-share market liquidity research Agent with tool calling, multi-role analysis, risk review, and report generation.
-- Contact: `16699178595@163.com`
+### LLM Inference Infrastructure
 
-## Featured Projects
+**[Qwen2.5 W4A16 Decode Optimization](https://github.com/karen1522158173/qwen25-4090-w4-decode)**
 
-| Project | What It Shows | Stack |
-| --- | --- | --- |
-| [Salty-LLM-Platform](https://github.com/karen1522158173/Salty-LLM-Platform) | A full-stack Chinese LLM training and deployment platform, covering TinyLM implementation, Pretrain, SFT, DPO, GRPO, FastAPI inference, and a React web console. | PyTorch, FastAPI, React, SQLite, LLMOps |
-| [Hello Agent](https://github.com/karen1522158173/agent) | An AI Agent learning and experimentation project from basic LLM calls and tool registration to ReAct, Plan-and-Solve, LangGraph, AutoGen, and AgentScope multi-agent examples. | Python, ReAct, LangGraph, AutoGen, AgentScope |
-| LiquiScope-A | An A-share market liquidity research Agent prototype with market data tools, liquidity indicators, multi-role analyst nodes, risk review, human-in-the-loop confirmation, and research report generation. | Python, LangGraph, FastAPI, Pandas, DuckDB, Tushare, AKShare |
+Optimized single-token decoding for Qwen2.5-0.5B on an RTX 4090. I implemented activation-calibrated 4-bit weight quantization and wrote Triton kernels that fuse weight unpacking, dequantization, matrix–vector multiplication, and SwiGLU. I integrated the kernels into vLLM and benchmarked them with CUDA Graphs.
 
-## Tech Stack
+- Across an 18-layer weight rotation, the fused W3 kernel reduced P50 latency by **16.8%** compared with W2 plus a separate activation kernel.
+- In a vLLM benchmark at concurrency 1 with 128 input and 128 output tokens per request, median output throughput across three runs increased from **653.94 to 663.63 tokens/s**.
 
-**LLM / Agent**  
-Prompt Engineering, RAG, Embedding Retrieval, Tool Calling, ReAct, CrewAI, LangGraph, AutoGen, AgentScope, Human-in-the-loop
+See the [18-layer benchmark](https://github.com/karen1522158173/qwen25-4090-w4-decode/blob/main/results/microbench/gate_up_rotate18_w2_w3.json) and [serving results](https://github.com/karen1522158173/qwen25-4090-w4-decode/blob/main/results/summary.json).
 
-**Deep Learning / CV**  
-PyTorch, Transformers, PEFT/LoRA, OpenCV, YOLOv5, SAR Image Processing, Image Registration, Object Detection
+**[Salty-LLM-Platform](https://github.com/karen1522158173/Salty-LLM-Platform)**  
+A Chinese LLM training and deployment project covering TinyLM, pretraining, SFT, DPO, and GRPO, with FastAPI inference and a React web console.
 
-**Backend / Deployment**  
-FastAPI, HTTP API, SFTP, Socket, Linux/Ubuntu, Docker, CUDA, cuDNN, TensorRT, Jetson AGX Orin
+### AI Agent Development
 
-**Data / Research Tools**  
-Pandas, DuckDB, NumPy, SciPy, Tushare, AKShare, BaoStock, Vector Search, Structured Report Generation
+**LiquiScope-A**  
+A research agent prototype for A-share market liquidity. It connects market-data tools with liquidity analysis, role-based analyst workflows, risk review, human approval, and structured report generation.
 
-**Frontend / Applications**  
-React, Vite, PyQt5, Flask, Streamlit-style AI application prototyping
+**[Hello Agent](https://github.com/karen1522158173/agent)**  
+A collection of agent experiments covering LLM tool calling, ReAct, Plan-and-Solve, and multi-agent workflows with LangGraph, AutoGen, and AgentScope.
+
+### Algorithm Development
+
+My research covers SAR image registration, object detection, and remote sensing change detection.
+
+- **MCDCA-Net** combines hybrid convolutions and dynamic channel attention for SAR image registration.
+- **SAMR-Net** uses semantic guidance and adaptive multiscale registration for optical–SAR imagery.
+- **BACF-UNet** adapts U-Net for vehicle detection in SAR images.
+- I have also worked on change-guided attention for remote sensing change detection.
 
 ## Experience
 
-- **Aerospace Information Research Institute, Chinese Academy of Sciences** - AI Application R&D Intern - 2025.10 - 2026.01  
-  Built and integrated an aerospace target intelligent imaging and recognition system on NVIDIA Jetson AGX Orin, connecting SAR echo simulation, SAR imaging, YOLOv5 object detection, result export, and PC-edge device communication.
+**Aerospace Information Research Institute, Chinese Academy of Sciences**  
+AI Application R&D Intern · October 2025 – January 2026
+
+Built and integrated an aerospace target imaging and recognition system on NVIDIA Jetson AGX Orin. The pipeline connected SAR echo simulation, SAR imaging, YOLOv5 object detection, result export, and communication between the host PC and the edge device.
+
+## Tools I Work With
+
+- **Inference infrastructure** — PyTorch, Triton, CUDA Graphs, Nsight Systems, vLLM, TensorRT, Linux
+- **Agent development** — Python, LangGraph, RAG, tool calling, FastAPI, DuckDB
+- **Algorithm development** — Python, C++, OpenCV, YOLOv5, NumPy, SciPy
 
 ## Education
 
-- **Beijing University of Chemical Technology** - Information and Communication Engineering - M.S. candidate - 2024.09 - 2027.06
-- **Southwest University of Science and Technology** - Information Countermeasure Technology - B.Eng. - 2019.09 - 2023.06
+- **Beijing University of Chemical Technology** — M.S. candidate in Information and Communication Engineering, 2024–2027 (expected)
+- **Southwest University of Science and Technology** — B.Eng. in Information Countermeasure Technology, 2019–2023
 
-## Research
+## Contact
 
-- **MCDCA-Net**: hybrid convolution and dynamic channel attention network for SAR image registration.
-- **SAMR-Net**: semantic-guided adaptive multiscale registration network for optical-SAR image registration.
-- **BACF-UNet**: improved UNet for vehicle detection in SAR images.
-- Change-guided difference interaction attention network for remote sensing change detection.
-
-## GitHub Focus
-
-I keep this profile focused on reproducible AI engineering projects.  
-Some research code is not public yet because related papers and experiments are still in progress.
+[16699178595@163.com](mailto:16699178595@163.com)
