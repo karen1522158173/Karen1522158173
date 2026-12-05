@@ -1,57 +1,68 @@
 # Hi, I'm Kailun Liu
 
-I'm a master's student in **Information and Communication Engineering** at **Beijing University of Chemical Technology**. I build **AI agents**, develop **LLM inference infrastructure**, and work on **computer vision and remote sensing algorithms**.
+I'm a master's student in **Information and Communication Engineering** at **Beijing University of Chemical Technology**. I build **AI agents** and **LLM inference infrastructure**, and develop algorithms for **computer vision and remote sensing**.
 
-## Featured Work
+## Featured Projects
 
-### LLM Inference Infrastructure
+### Qwen2.5 W4A16 Decode Optimization
 
-**[Qwen2.5 W4A16 Decode Optimization](https://github.com/karen1522158173/qwen25-4090-w4-decode)**
+I optimized single-token decoding for Qwen2.5-0.5B on an RTX 4090. The project combines activation-calibrated 4-bit weight quantization with a Triton kernel that fuses weight unpacking, dequantization, gate/up projection, and SwiGLU. I integrated the kernel into vLLM and validated the single-token path with CUDA Graph capture. [Source code](https://github.com/karen1522158173/qwen25-4090-w4-decode)
 
-Optimized single-token decoding for Qwen2.5-0.5B on an RTX 4090. I implemented activation-calibrated 4-bit weight quantization and wrote Triton kernels that fuse weight unpacking, dequantization, matrix–vector multiplication, and SwiGLU. I integrated the kernels into vLLM and benchmarked them with CUDA Graphs.
+- Across an 18-layer weight rotation, W3 reduced P50 latency by **16.8%** compared with W2 plus a separate activation kernel. [Kernel benchmark](https://github.com/karen1522158173/qwen25-4090-w4-decode/blob/main/results/microbench/gate_up_rotate18_w2_w3.json)
+- At concurrency 1 with 128 input and 128 output tokens per request, median vLLM output throughput across three runs increased from **653.94 to 663.63 tokens/s (+1.48%)**. [Serving benchmark](https://github.com/karen1522158173/qwen25-4090-w4-decode/blob/main/results/summary.json)
 
-- Across an 18-layer weight rotation, the fused W3 kernel reduced P50 latency by **16.8%** compared with W2 plus a separate activation kernel.
-- In a vLLM benchmark at concurrency 1 with 128 input and 128 output tokens per request, median output throughput across three runs increased from **653.94 to 663.63 tokens/s**.
+### Salty-LLM-Platform
 
-See the [18-layer benchmark](https://github.com/karen1522158173/qwen25-4090-w4-decode/blob/main/results/microbench/gate_up_rotate18_w2_w3.json) and [serving results](https://github.com/karen1522158173/qwen25-4090-w4-decode/blob/main/results/summary.json).
+I built a training and deployment platform for a Chinese LLM, starting with a **21M-parameter TinyLM**. It includes a unified entry point for pretraining, SFT, DPO, and GRPO, along with an OpenAI-compatible inference API, streaming responses, and a React console for managing checkpoints and training runs. [Source code](https://github.com/karen1522158173/Salty-LLM-Platform)
 
-**[Salty-LLM-Platform](https://github.com/karen1522158173/Salty-LLM-Platform)**  
-A Chinese LLM training and deployment project covering TinyLM, pretraining, SFT, DPO, and GRPO, with FastAPI inference and a React web console.
+### LiquiScope-A
 
-### AI Agent Development
+An AI agent prototype for research on liquidity in China's A-share market. It connects market data tools with liquidity analysis, analyst workflows, risk review, human approval, and structured report generation.
 
-**LiquiScope-A**  
-A research agent prototype for A-share market liquidity. It connects market-data tools with liquidity analysis, role-based analyst workflows, risk review, human approval, and structured report generation.
+### Hello Agent
 
-**[Hello Agent](https://github.com/karen1522158173/agent)**  
-A collection of agent experiments covering LLM tool calling, ReAct, Plan-and-Solve, and multi-agent workflows with LangGraph, AutoGen, and AgentScope.
-
-### Algorithm Development
-
-My research covers SAR image registration, object detection, and remote sensing change detection.
-
-- **MCDCA-Net** combines hybrid convolutions and dynamic channel attention for SAR image registration.
-- **SAMR-Net** uses semantic guidance and adaptive multiscale registration for optical–SAR imagery.
-- **BACF-UNet** adapts U-Net for vehicle detection in SAR images.
-- I have also worked on change-guided attention for remote sensing change detection.
+A collection of hands-on experiments with LLM tool calling, ReAct, Plan-and-Solve, and multi-agent workflows built with LangGraph, AutoGen, and AgentScope. [Source code](https://github.com/karen1522158173/agent)
 
 ## Experience
 
-**Aerospace Information Research Institute, Chinese Academy of Sciences**  
-AI Application R&D Intern · October 2025 – January 2026
+### Calculet Semiconductor Technologies · LLM Algorithm Intern
+**August 2026 – Present**
 
-Built and integrated an aerospace target imaging and recognition system on NVIDIA Jetson AGX Orin. The pipeline connected SAR echo simulation, SAR imaging, YOLOv5 object detection, result export, and communication between the host PC and the edge device.
+- Contributed to an on-device model deployment and evaluation toolchain covering dataset evaluation, performance, perplexity, and stability. Implemented backend routing, model compatibility checks, and Pydantic validation for evaluation inputs and outputs.
+- Validated compiled, quantized models on in-house AI accelerators. Built fixed-window perplexity regression tests, measured time to first token and time per output token across prefill and decode workloads, and used runtime tensor dumps to verify bit-exact agreement.
+- Built an MCP tool for reusing engineering workflows across agent sessions. It extracts procedures and troubleshooting steps from Codex and Pi sessions, indexes them with SQLite FTS5, and retrieves relevant examples for future tasks.
 
-## Tools I Work With
+### Whaty · AI Application R&D Intern
+**April 2026 – July 2026**
 
-- **Inference infrastructure** — PyTorch, Triton, CUDA Graphs, Nsight Systems, vLLM, TensorRT, Linux
-- **Agent development** — Python, LangGraph, RAG, tool calling, FastAPI, DuckDB
-- **Algorithm development** — Python, C++, OpenCV, YOLOv5, NumPy, SciPy
+- Built literature retrieval and full-text analysis workflows for **TumorChat**, a medical research assistant. Used PubMed, Europe PMC, and open-access PMC articles to generate evidence cards and cross-paper comparison tables.
+- Developed citation verification that resolves PMIDs and DOIs through PubMed and Crossref, checks title matches, and compares attributed claims with the source text. Implemented outline-driven, section-by-section generation with SSE streaming for long-form literature reviews.
+- Reworked the presentation generation pipeline to support configurable slide counts, background generation, and editable PowerPoint export.
+
+### Aerospace Information Research Institute, Chinese Academy of Sciences · Algorithm Engineering Intern
+**October 2025 – January 2026**
+
+- Developed a parameterized **SAR echo simulator** that generates complex echoes from platform motion, target range, chirp signals, and a point-scatterer model. The simulator provided controlled inputs for debugging SAR imaging algorithms.
+- Built a **YOLOv5s → ONNX → TensorRT FP16** deployment pipeline for SAR and optical imagery. The detector achieved **98% precision** on a 1,000-image test set. Inference throughput reached **50 FPS** on Jetson AGX Orin.
+- Integrated simulation, imaging, detection, and tracking on Jetson AGX Orin. Built a PyQt5 desktop interface and connected it to the device through FastAPI and SFTP for task submission, status updates, and result retrieval.
+
+## Research
+
+- **MCDCA-Net** combines hybrid convolution and dynamic channel attention for SAR image registration.
+- **SAMR-Net** uses semantic guidance and adaptive multiscale processing for optical–SAR image registration.
+- **BACF-UNet** adapts U-Net for vehicle detection in SAR imagery.
+- My research also includes change-guided attention for remote sensing change detection.
+
+## Technical Skills
+
+- **LLM infrastructure** · PyTorch, Triton, CUDA Graphs, Nsight Systems, vLLM, ONNX, TensorRT, Linux
+- **AI agents and applications** · Python, LangGraph, MCP, RAG, tool calling, FastAPI, Django, SQLite
+- **Computer vision and algorithms** · Python, C++, OpenCV, YOLOv5, NumPy, SciPy, SAR imaging and registration
 
 ## Education
 
-- **Beijing University of Chemical Technology** — M.S. candidate in Information and Communication Engineering, 2024–2027 (expected)
-- **Southwest University of Science and Technology** — B.Eng. in Information Countermeasure Technology, 2019–2023
+- **Beijing University of Chemical Technology** · M.S. in Information and Communication Engineering, expected June 2027
+- **Southwest University of Science and Technology** · B.Eng. in Information Countermeasure Technology, June 2023
 
 ## Contact
 
